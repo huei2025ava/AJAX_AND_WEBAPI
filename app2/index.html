@@ -8,13 +8,42 @@
     <link rel="shortcut icon" href="#" type="image/x-icon" />
     <link rel="stylesheet" href="style.css" />
     <script src="../jquery-3.7.1.js"></script>
+    <style>
+      .class-list {
+        width: 85%;
+        padding: 20px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        margin: 0 auto;
+        border-bottom: 2px solid #ccc;
+      }
+
+      .classroom {
+        padding: 10px 20px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        background-color: #f5f5f5;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .classroom:hover {
+        background-color: #e0e0e0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+    </style>
     <!---匯入要使用的函式庫--->
   </head>
   <body>
     <h1 class="header">學生資料管理系統</h1>
     <h2>班級列表</h2>
-    <div class="class-list"></div>
+    <div class="class-list">
+      <!---班級清單--->
+    </div>
     <div class="student-list">
+      <!---學生清單--->
       <div class="student">
         <div>學號</div>
         <div>座號</div>
@@ -50,9 +79,16 @@
       let keys = Object.keys(classrooms);
       console.log(keys);
       keys.forEach(function (code) {
-        html += `<div class="classroom" onclick="getStudents('${code}')">${classrooms[code]}<div>`;
+        html += `<div class="classroom" onclick="getStudents('${code}')">${classrooms[code]}</div>`;
       });
       $(".class-list").html(html);
+    });
+  }
+  // 取得學生清單的函式
+  function getStudents(class_code) {
+    $.getJSON("./api/get_students.php", { class_code }, (students) => {
+      console.log(students);
+      
     });
   }
 
