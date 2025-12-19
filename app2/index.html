@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>學生資料管理系統</title>
+    <link rel="shortcut icon" href="#" type="image/x-icon" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../jquery-3.7.1.js"></script>
+    <!---匯入要使用的函式庫--->
+  </head>
+  <body>
+    <h1 class="header">學生資料管理系統</h1>
+    <h2>班級列表</h2>
+    <div class="class-list"></div>
+    <div class="student-list">
+      <div class="student">
+        <div>學號</div>
+        <div>座號</div>
+        <div>姓名</div>
+        <div>生日</div>
+        <div>主修</div>
+      </div>
+    </div>
+  </body>
+</html>
+<script>
+  /************************************
+   * 1.考慮觸發行為的事件
+   * 2.建立監聽行為
+   * 3.考慮是否需要代入參數
+   * 4.是否會有回傳值？回傳值的功用及處理？
+   * 5.是否需要更新畫面內容？更新畫面的方法？
+   ************************************/
+
+  //新增資料的函式
+  function create() {}
+
+  //查詢資料的函式
+  function query() {}
+
+  // 取得班級清單的函式
+  getClassrooms();
+
+  function getClassrooms() {
+    $.getJSON("./api/get_classrooms.php", function (classrooms) {
+      console.log(classrooms);
+      let html = "";
+      let keys = Object.keys(classrooms);
+      console.log(keys);
+      keys.forEach(function (code) {
+        html += `<div class="classroom" onclick="getStudents('${code}')">${classrooms[code]}<div>`;
+      });
+      $(".class-list").html(html);
+    });
+  }
+
+  //編輯資料的函式
+  function update() {}
+
+  //刪除資料的函式
+  function del() {}
+</script>
